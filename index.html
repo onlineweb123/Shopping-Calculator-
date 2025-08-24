@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>கடை கணக்கு</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 10px;
+      background: #f4f4f9;
+    }
+    .box {
+      max-width: 400px;
+      margin: auto;
+      background: #fff;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 5px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .addBtn { background: #007bff; }
+    .addBtn:hover { background: #0056b3; }
+
+    .clearBtn { background: #dc3545; }
+    .clearBtn:hover { background: #a71d2a; }
+
+    table {
+      width: 100%;
+      margin-top: 15px;
+      border-collapse: collapse;
+      font-size: 15px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: center;
+    }
+    th {
+      background: #f0f0f0;
+    }
+    .total {
+      margin-top: 12px;
+      font-size: 18px;
+      text-align: right;
+      color: #007bff;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>🛒 கடை கணக்கு</h2>
+    
+    <input id="pname" type="text" placeholder="பொருள் பெயர்">
+    <input id="pqty" type="number" placeholder="அளவு">
+    <input id="pprice" type="number" placeholder="விலை (₹)">
+    
+    <button class="addBtn" onclick="addProduct()">➕ பொருள் சேர்</button>
+    <button class="clearBtn" onclick="clearAll()">🗑️ அனைத்தையும் அழி</button>
+
+    <table>
+      <thead>
+        <tr>
+          <th>பெயர்</th>
+          <th>அளவு</th>
+          <th>விலை</th>
+          <th>மொத்தம்</th>
+        </tr>
+      </thead>
+      <tbody id="list"></tbody>
+    </table>
+
+    <div class="total">மொத்தம்: ₹ <span id="grandTotal">0</span></div>
+  </div>
+
+  <script>
+    let total = 0;
+
+    function addProduct() {
+      let name = document.getElementById("pname").value;
+      let qty = parseInt(document.getElementById("pqty").value);
+      let price = parseFloat(document.getElementById("pprice").value);
+
+      if (!name || isNaN(qty) || isNaN(price)) {
+        alert("⚠️ அனைத்து விவரங்களையும் உள்ளிடவும்");
+        return;
+      }
+
+      let amount = qty * price;
+      total += amount;
+
+      let row = `<tr>
+                  <td>${name}</td>
+                  <td>${qty}</td>
+                  <td>₹${price}</td>
+                  <td>₹${amount}</td>
+                </tr>`;
+      
+      document.getElementById("list").innerHTML += row;
+      document.getElementById("grandTotal").innerText = total;
+
+      // clear input
+      document.getElementById("pname").value = "";
+      document.getElementById("pqty").value = "";
+      document.getElementById("pprice").value = "";
+    }
+
+    function clearAll() {
+      if (confirm("⚠️ அனைத்தையும் அழிக்க விரும்புகிறீர்களா?")) {
+        document.getElementById("list").innerHTML = "";
+        document.getElementById("grandTotal").innerText = 0;
+        total = 0;
+      }
+    }
+  </script>
+</body>
+</html>
